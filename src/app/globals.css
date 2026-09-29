@@ -1,43 +1,230 @@
-@import "tailwindcss";
+/* Only scan app source for class names (not test output, reports or scripts). */
+@import "tailwindcss" source(none);
+@source "../../src";
 
+/* Class-based dark mode driven by next-themes (<html class="dark">). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * Design tokens. Monochrome + one electric-blue accent.
+ * All text colours (fg, muted, subtle, accent, ok) meet WCAG AA (≥4.5:1)
+ * on --bg and --bg-elev in both themes.
+ * ------------------------------------------------------------------------- */
 :root {
-  --background: #0a0a0a;
-  --foreground: #d4d4d8;
-  --muted: #71717a;
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --card: #111111;
-  --card-hover: #1a1a1a;
-  --border: #27272a;
+  --bg: #f5f5f0;
+  --bg-elev: #ffffff;
+  --fg: #0e0e10;
+  --fg-muted: #45454d;
+  --fg-subtle: #64646c;
+  --line: #deded6;
+  --line-strong: #c2c2b8;
+  --accent: #1d4ed8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(29 78 216 / 0.1);
+  --ok: #166534;
+  --grain-opacity: 0.045;
+  --glow-a: rgb(29 78 216 / 0.16);
+  --glow-b: rgb(14 165 233 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #09090b;
+  --bg-elev: #111114;
+  --fg: #ededef;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #80808a;
+  --line: #222227;
+  --line-strong: #36363d;
+  --accent: #5b8cff;
+  --accent-fg: #06060a;
+  --accent-soft: rgb(91 140 255 / 0.12);
+  --ok: #4ade80;
+  --grain-opacity: 0.07;
+  --glow-a: rgb(91 140 255 / 0.2);
+  --glow-b: rgb(56 189 248 / 0.1);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-card: var(--card);
-  --color-card-hover: var(--card-hover);
-  --color-border: var(--border);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 40s) linear infinite reverse;
+  --animate-blink: blink 1.05s steps(1) infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+
+  @keyframes scroll-hint {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(200%); }
+  }
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  @keyframes drift {
+    0% { transform: translate3d(-8%, -6%, 0) scale(1); }
+    50% { transform: translate3d(6%, 4%, 0) scale(1.15); }
+    100% { transform: translate3d(-2%, 8%, 0) scale(0.95); }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+html {
+  background: var(--bg);
+  /* Slightly tighter overall scale on larger screens (respects user font settings). */
+  @media (min-width: 768px) {
+    font-size: 93.75%;
+  }
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
 }
 
-a {
-  text-decoration-color: var(--border);
-  text-underline-offset: 3px;
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
-/* Glassmorphism card */
-.glass-card {
-  background: rgba(10, 10, 10, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
+/* Film grain overlay (pure CSS/SVG, no canvas). */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Faint engineering grid used behind the hero. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 70%);
+}
+
+/* ---------------------------------------------------------------------------
+ * Lenis smooth scroll (from lenis/dist/lenis.css)
+ * ------------------------------------------------------------------------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ---------------------------------------------------------------------------
+ * Scroll reveals: hidden only when JS is running and motion is allowed,
+ * so no-JS and reduced-motion visitors always see content.
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] { opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------------
+ * View transitions
+ * ------------------------------------------------------------------------- */
+/* Theme toggle: circular reveal is driven from JS on ::view-transition-new(root). */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-vt::view-transition-new(root) { z-index: 1; }
+
+/* Route changes: content slides/fades; nav & footer stay put. */
+::view-transition-old(.page) {
+  animation: 220ms cubic-bezier(0.4, 0, 1, 1) both vt-page-out;
+}
+::view-transition-new(.page) {
+  animation: 420ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both vt-page-in;
+}
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+@keyframes vt-page-out {
+  to { opacity: 0; transform: translateY(-12px); filter: blur(4px); }
+}
+@keyframes vt-page-in {
+  from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+}
+
+/* ---------------------------------------------------------------------------
+ * Custom cursor: native cursor is hidden only while the custom one is active.
+ * ------------------------------------------------------------------------- */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
+
+/* ---------------------------------------------------------------------------
+ * Command palette (cmdk)
+ * ------------------------------------------------------------------------- */
+[cmdk-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(6px);
+  animation: cmdk-fade 160ms ease-out;
+}
+[cmdk-dialog] {
+  position: fixed;
+  z-index: 81;
+  left: 50%;
+  top: 14vh;
+  width: min(640px, calc(100vw - 2rem));
+  transform: translateX(-50%);
+  animation: cmdk-pop 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[cmdk-item][data-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+[cmdk-item][data-selected="true"] .cmdk-caret { opacity: 1; }
+@keyframes cmdk-fade { from { opacity: 0; } }
+@keyframes cmdk-pop {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(0.98); }
+}
+
+/* ---------------------------------------------------------------------------
+ * Reduced motion: stop every CSS-driven loop.
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
