@@ -1,163 +1,93 @@
-import React from 'react';
+import { openPullRequests } from '@/data/openSource';
 import {
-  advayaDirectCommits,
-  mergedPullRequests,
-  openPullRequests,
-} from '@/data/openSource';
+  formatShortDate,
+  getOssStats,
+  getRecentPrs,
+  getRepoShortName,
+  groupPrsByRepo,
+} from '@/lib/content';
+import { SectionHeader } from '@/components/layout/SectionHeader';
+import { CountUp } from '@/components/motion/CountUp';
+import { Marquee } from '@/components/motion/Marquee';
+import { Reveal } from '@/components/motion/Reveal';
+import { TerminalWindow } from '@/components/ui/TerminalWindow';
 
-const repositories = Array.from(
-  mergedPullRequests.reduce((groups, pullRequest) => {
-    const existing = groups.get(pullRequest.repository) ?? [];
-    groups.set(pullRequest.repository, [...existing, pullRequest]);
-    return groups;
-  }, new Map<string, typeof mergedPullRequests>()),
-);
+export function OpenSource() {
+  const stats = getOssStats();
+  const recent = getRecentPrs(6);
+  const groups = groupPrsByRepo();
 
-const formatMergedDate = (date: string) =>
-  new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(`${date}T00:00:00Z`));
-
-const OpenSource: React.FC = () => {
   return (
-    <section id="open-source" className="space-y-6">
-      <div className="space-y-2">
-        <h2 className="text-sm font-medium uppercase tracking-widest text-muted">
-          Open Source &amp; Community
-        </h2>
-        <p className="text-base leading-relaxed text-zinc-400">
-          Shipping fixes, features, tests, and developer tooling across open-source projects.
-        </p>
-      </div>
+    <section
+      id="open-source"
+      aria-labelledby="open-source-title"
+      className="py-20 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-5 md:px-10">
+        <SectionHeader
+          index="03"
+          kicker="open source"
+          title="open source"
+          id="open-source-title"
+          href="/open-source"
+          linkLabel="full log"
+        />
 
-      <div className="divide-y divide-zinc-800/70 border-y border-zinc-900/60">
-        <details className="group py-1">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded px-2 py-4 transition-colors hover:bg-zinc-900/70 [&::-webkit-details-marker]:hidden">
-            <div className="min-w-0">
-              <span className="block text-sm font-medium text-white">Supabase / supabase-js</span>
-              <span className="mt-1 block text-xs text-zinc-600">
-                {openPullRequests.length} submitted pull requests · open
-              </span>
-            </div>
-            <span className="shrink-0 text-xs uppercase tracking-[0.18em] text-zinc-500 transition-colors group-hover:text-zinc-300">
-              <span className="group-open:hidden">open +</span>
-              <span className="hidden group-open:inline">close −</span>
-            </span>
-          </summary>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <Reveal className="lg:col-span-5">
+            <p className="text-[clamp(4.5rem,11vw,9.5rem)] font-semibold leading-[0.8] tracking-[-0.07em] text-accent">
+              <CountUp value={stats.merged} />
+            </p>
+            <p className="mt-4 font-mono text-sm text-fg">merged pull requests</p>
+            <p className="mt-4 max-w-md leading-relaxed text-muted">
+              {stats.external} merged into projects I don&apos;t own, across {stats.repos} repositories —
+              fixes, features, refactors and test coverage. {stats.open} more in review at Supabase.
+            </p>
+          </Reveal>
 
-          <div className="space-y-1 pb-4 pt-1">
-            <a
-              href="https://github.com/supabase/supabase-js"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mb-2 ml-2 inline-block text-xs text-zinc-600 transition-colors hover:text-white"
-            >
-              View repository ↗
-            </a>
-            <div className="mx-2 mb-3 rounded border border-emerald-900/60 bg-emerald-950/20 p-3 text-sm text-zinc-400">
-              Active open-source contribution to the Supabase JavaScript client. These PRs are submitted and awaiting review.
-            </div>
-            {openPullRequests.map((pullRequest) => (
-              <a
-                key={pullRequest.url}
-                href={pullRequest.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/pr flex items-start justify-between gap-4 rounded px-2 py-2.5 transition-colors hover:bg-zinc-900/70"
-                aria-label={`Open Supabase pull request ${pullRequest.number}: ${pullRequest.title}`}
-              >
-                <span className="min-w-0 text-sm leading-relaxed text-zinc-400 transition-colors group-hover/pr:text-white">
-                  {pullRequest.title}
-                </span>
-                <span className="shrink-0 text-right text-xs leading-relaxed text-emerald-500">
-                  OPEN · #{pullRequest.number} ↗
-                </span>
-              </a>
-            ))}
-          </div>
-        </details>
-
-        {repositories.map(([repository, pullRequests]) => (
-          <details key={repository} className="group py-1">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded px-2 py-4 transition-colors hover:bg-zinc-900/70 [&::-webkit-details-marker]:hidden">
-              <div className="min-w-0">
-                <span className="block text-sm font-medium text-white">
-                  {repository === 'Tracer-Cloud/opensre' ? 'Tracer-Cloud / OpenSRE' : repository}
-                </span>
-                <span className="mt-1 block text-xs text-zinc-600">
-                  {repository === 'ritik0506/ADVAYA'
-                    ? `${advayaDirectCommits.length} direct commits to main · ${pullRequests.length} merged pull request`
-                    : `${pullRequests.length} merged pull requests`}
-                </span>
-              </div>
-              <span className="shrink-0 text-xs uppercase tracking-[0.18em] text-zinc-500 transition-colors group-hover:text-zinc-300">
-                <span className="group-open:hidden">open +</span>
-                <span className="hidden group-open:inline">close −</span>
-              </span>
-            </summary>
-
-            <div className="space-y-1 pb-4 pt-1">
-              <a
-                href={`https://github.com/${repository}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mb-2 ml-2 inline-block text-xs text-zinc-600 transition-colors hover:text-white"
-              >
-                View repository ↗
-              </a>
-
-              {repository === 'ritik0506/ADVAYA' && (
-                <div className="mx-2 mb-3 rounded border border-emerald-900/60 bg-emerald-950/20 p-4">
-                  <span className="text-xs font-medium uppercase tracking-wider text-emerald-400">
-                    Write access · direct to main
-                  </span>
-                  <h3 className="mt-2 text-sm font-medium text-white">Direct main-branch contributor</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                    Granted repository write access and shipped {advayaDirectCommits.length} commits directly to the main branch.
-                  </p>
-                  <div className="mt-3 space-y-1 border-t border-emerald-900/40 pt-3">
-                    {advayaDirectCommits.map((commit) => (
+          <Reveal className="lg:col-span-7" delay={0.1}>
+            <TerminalWindow title="git log --merged --oneline -6" bodyClassName="px-2 py-3 md:px-3">
+              <Reveal stagger={0.07} start="top 80%" y={10}>
+                <ul>
+                  {recent.map((pr) => (
+                    <li key={pr.url} data-reveal-item>
                       <a
-                        key={commit.sha}
-                        href={commit.url}
+                        href={pr.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-3 rounded px-2 py-1.5 text-xs text-zinc-500 transition-colors hover:bg-emerald-950/30 hover:text-white"
+                        data-cursor="open ↗"
+                        className="group grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg px-3 py-2.5 transition-colors hover:bg-accent-soft md:grid-cols-[4.5rem_7rem_1fr_auto]"
                       >
-                        <span>{commit.title}</span>
-                        <span className="shrink-0 font-mono text-emerald-500">{commit.sha} ↗</span>
+                        <span className="text-accent">#{pr.number}</span>
+                        <span className="truncate text-subtle md:order-none">{getRepoShortName(pr.repository)}</span>
+                        <span className="col-span-2 text-muted transition-colors group-hover:text-fg md:col-span-1 md:truncate">
+                          {pr.title}
+                        </span>
+                        <span className="hidden text-xs text-subtle md:block">{formatShortDate(pr.mergedAt)}</span>
                       </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {pullRequests.map((pullRequest) => (
-                <a
-                  key={pullRequest.url}
-                  href={pullRequest.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/pr flex items-start justify-between gap-4 rounded px-2 py-2.5 transition-colors hover:bg-zinc-900/70"
-                  aria-label={`Open pull request ${pullRequest.number}: ${pullRequest.title}`}
-                >
-                  <span className="min-w-0 text-sm leading-relaxed text-zinc-400 transition-colors group-hover/pr:text-white">
-                    {pullRequest.title}
-                  </span>
-                  <span className="shrink-0 text-right text-xs leading-relaxed text-zinc-600 transition-colors group-hover/pr:text-zinc-300">
-                    #{pullRequest.number} ↗
-                    <span className="block">{formatMergedDate(pullRequest.mergedAt)}</span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </details>
-        ))}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </TerminalWindow>
+          </Reveal>
+        </div>
       </div>
+
+      <Marquee label="Repositories contributed to" className="mt-16 border-y border-line py-5" duration={32}>
+        {[
+          ...groups.map((g) => ({ name: g.displayName, meta: `${g.pullRequests.length} merged` })),
+          { name: 'supabase / supabase-js', meta: `${openPullRequests.length} in review` },
+        ].map((r) => (
+          <span key={r.name} className="mx-6 inline-flex items-baseline gap-3 whitespace-nowrap md:mx-8">
+            <span className="text-xl font-semibold tracking-tight md:text-3xl">{r.name}</span>
+            <span className="font-mono text-xs text-subtle">{r.meta}</span>
+            <span aria-hidden="true" className="ml-6 text-accent motion-reduce:hidden md:ml-8">
+              ✦
+            </span>
+          </span>
+        ))}
+      </Marquee>
     </section>
   );
-};
-
-export default OpenSource;
+}
