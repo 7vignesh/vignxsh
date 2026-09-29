@@ -1,0 +1,131 @@
+/**
+ * Pure selectors over the static content in src/data.
+ * Components should read data through these rather than re-deriving it.
+ */
+import { projects } from '@/data/portfolio';
+import {
+  mergedPullRequests,
+  openPullRequests,
+  advayaDirectCommits,
+  type MergedPullRequest,
+} from '@/data/openSource';
+import type { Project } from '@/types';
+
+const OWN_GITHUB = '7vignesh';
+
+/* ---------- projects ---------- */
+
+export const getAllProjects = (): Project[] => projects;
+
+export const getAllProjectSlugs = (): string[] => projects.map((p) => p.slug);
+
+export const getProjectBySlug = (slug: string): Project | undefined =>
+  projects.find((p) => p.slug === slug);
+
+export const getFeaturedProjects = (limit?: number): Project[] => {
+  const featured = projects.filter((p) => p.featured);
+  return limit === undefined ? featured : featured.slice(0, limit);
+};
+
+/** Prev/next for detail-page navigation; wraps around the list. */
+export const getAdjacentProjects = (
+  slug: string,
+): { prev: Project | undefined; next: Project | undefined } => {
+  const i = projects.findIndex((p) => p.slug === slug);
+  if (i === -1) return { prev: undefined, next: undefined };
+  const n = projects.length;
+  return { prev: projects[(i - 1 + n) % n], next: projects[(i + 1) % n] };
+};
+
+/* ---------- open source ---------- */
+
+export interface OssStats {
+  merged: number;
+  /** merged PRs to repos not owned by the author */
+  external: number;
+  open: number;
+  repos: number;
+  orgs: number;
+  directCommits: number;
+}
+
+export const getOssStats = (): OssStats => {
+  const repos = new Set(mergedPullRequests.map((p) => p.repository));
+  const orgs = new Set([...repos].map((r) => r.split('/')[0]));
+  return {
+    merged: mergedPullRequests.length,
+    external: mergedPullRequests.filter((p) => !p.repository.startsWith(`${OWN_GITHUB}/`)).length,
+    open: openPullRequests.length,
+    repos: repos.size,
+    orgs: orgs.size,
+    directCommits: advayaDirectCommits.length,
+  };
+};
+
+const byNewest = (a: MergedPullRequest, b: MergedPullRequest) =>
+  a.mergedAt === b.mergedAt ? b.number - a.number : a.mergedAt < b.mergedAt ? 1 : -1;
+
+export interface RepoGroup {
+  repository: string;
+  displayName: string;
+  url: string;
+  pullRequests: MergedPullRequest[];
+}
+
+/** Groups merged PRs by repo: biggest repos first, newest PRs first within each. */
+export const groupPrsByRepo = (): RepoGroup[] => {
+  const map = new Map<string, MergedPullRequest[]>();
+  for (const pr of mergedPullRequests) {
+    map.set(pr.repository, [...(map.get(pr.repository) ?? []), pr]);
+  }
+  return [...map.entries()]
+    .map(([repository, prs]) => ({
+      repository,
+      displayName: getRepoDisplayName(repository),
+      url: `https://github.com/${repository}`,
+      pullRequests: [...prs].sort(byNewest),
+    }))
+    .sort((a, b) => b.pullRequests.length - a.pullRequests.length); // stable sort keeps data order on ties
+};
+
+export const getRecentPrs = (n: number): MergedPullRequest[] =>
+  [...mergedPullRequests].sort(byNewest).slice(0, n);
+
+const REPO_DISPLAY_NAMES: Record<string, string> = {
+  'Tracer-Cloud/opensre': 'Tracer-Cloud / OpenSRE',
+};
+
+export const getRepoDisplayName = (repository: string): string =>
+  REPO_DISPLAY_NAMES[repository] ?? repository.replace('/', ' / ');
+
+/* ---------- formatting ---------- */
+
+/** 'StackForge — AI Agent Orchestration System' → { name, subtitle }. */
+export const splitTitle = (title: string): { name: string; subtitle?: string } => {
+  const [name, ...rest] = title.split(/\s+[—–-]\s+/);
+  const subtitle = rest.join(' — ').trim();
+  return subtitle ? { name: name.trim(), subtitle } : { name: name.trim() };
+};
+
+/** 'Agent-Field/agentfield' → 'agentfield' */
+export const getRepoShortName = (repository: string): string =>
+  repository.split('/')[1] ?? repository;
+
+const shortDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+/** 'YYYY-MM-DD' → 'Aug 28, 2026' (UTC, so SSR and client agree). */
+export const formatShortDate = (isoDate: string): string =>
+  shortDate.format(new Date(`${isoDate}T00:00:00Z`));
+
+export const getDomainLabel = (url: string): string => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'open project';
+  }
+};

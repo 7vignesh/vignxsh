@@ -1,4 +1,4 @@
-import { Project, Skill, Experience, SocialLink, NavItem, PersonalInfo } from '@/types';
+import { Project, Skill, Experience, SocialLink, PersonalInfo, Education } from '@/types';
 
 export const personalInfo: PersonalInfo = {
   name: 'Vignesh',
@@ -10,16 +10,6 @@ export const personalInfo: PersonalInfo = {
   resumeUrl: '/resume.pdf',
   birthDate: '2003-01-01',
 };
-
-export const navItems: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Open Source', href: '#open-source' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
-];
 
 export const skills: Skill[] = [
   // Languages
@@ -63,6 +53,9 @@ export const skills: Skill[] = [
 export const projects: Project[] = [
   {
     id: '6',
+    slug: 'stackforge',
+    screenshot: '/projects/stackforge.jpg',
+    category: 'ai',
     title: 'StackForge — AI Agent Orchestration System',
     description: [
       'Engineered a multi-agent orchestration system in TypeScript/Express.js that scaffolds full-stack project blueprints from plain-English prompts via 6 coordinated sub-agents.',
@@ -77,6 +70,9 @@ export const projects: Project[] = [
   },
   {
     id: '9',
+    slug: 'fossel',
+    screenshot: '/projects/fossel.jpg',
+    category: 'ai',
     title: 'Fossel — Local-First MCP Memory Server',
     description: [
       'Built a TypeScript/SQLite (FTS5) MCP memory server for open-source contributors, enabling persistent full-text search of repo-specific context; published to npm as fossel (v1.0.6) with 4 tool endpoints exposed via a stdio interface compatible with AI coding tools like Cursor and Claude Desktop.',
@@ -90,6 +86,9 @@ export const projects: Project[] = [
   },
   {
     id: '7',
+    slug: 'folio',
+    screenshot: '/projects/folio.jpg',
+    category: 'tools',
     title: 'Folio — Browser-Based PDF Workspace',
     description: [
       'Built a fully client-side PWA in React, TypeScript, and Vite supporting page viewing, annotation, form editing, merge/split, and full-text search; zero backend footprint.',
@@ -102,6 +101,9 @@ export const projects: Project[] = [
   },
   {
     id: '8',
+    slug: 'skannr',
+    screenshot: '/projects/skannr.jpg',
+    category: 'ai',
     title: 'Skannr — Universal AI Code Analyzer',
     description: [
       'Built a TypeScript-based universal code analysis engine that scans large codebases and generates compressed structural "skeletons," cutting token usage by ~96.5% versus full-file scans for AI agent context.',
@@ -115,6 +117,8 @@ export const projects: Project[] = [
   },
   {
     id: '11',
+    slug: 'pgpulse',
+    category: 'full-stack',
     title: 'PgPulse',
     description: [
       'Production-grade, multi-tenant API analytics platform built on PostgreSQL 16 for tracking endpoint performance.',
@@ -128,6 +132,8 @@ export const projects: Project[] = [
   },
   {
     id: '10',
+    slug: 'gymapp',
+    category: 'ai',
     title: 'gymApp (calorieX)',
     description: [
       'AI-powered calorie tracker for logging meals via free-text, image uploads, and structured nutrition entries.',
@@ -140,6 +146,8 @@ export const projects: Project[] = [
   },
   {
     id: '4',
+    slug: 'traceai',
+    category: 'ai',
     title: 'TraceAI',
     description: [
       'AI-powered code execution explainer that visualizes program logic step-by-step.',
@@ -152,6 +160,8 @@ export const projects: Project[] = [
   },
   {
     id: '1',
+    slug: 'blogpost',
+    category: 'full-stack',
     title: 'BlogPost',
     description: [
       'Full-stack blog platform with JWT authentication, refresh token rotation, and role-based authorization.',
@@ -164,6 +174,8 @@ export const projects: Project[] = [
   },
   {
     id: '2',
+    slug: 'realtime-chat',
+    category: 'full-stack',
     title: 'Real-time Chat Application',
     description: [
       'Real-time full-stack chat platform built with Socket.io for low-latency messaging.',
@@ -176,6 +188,8 @@ export const projects: Project[] = [
   },
   {
     id: '3',
+    slug: 'sorting-visualizer',
+    category: 'tools',
     title: 'Sorting Visualizer',
     description: [
       'Interactive visualization tool for Bubble, Selection, Insertion, Merge, and Quick Sort algorithms.',
@@ -188,6 +202,8 @@ export const projects: Project[] = [
   },
   {
     id: '5',
+    slug: 'medexplain',
+    category: 'ai',
     title: 'MedExplain',
     description: [
       'Full-stack app where users upload medical reports (PDF/image) for automated analysis.',
@@ -258,4 +274,31 @@ export const socialLinks: SocialLink[] = [
     url: 'https://x.com/Vignesh7123',
     icon: 'x',
   },
+];
+
+export const education: Education[] = [
+  {
+    id: '1',
+    institution: 'RV Institute of Technology and Management',
+    degree: 'Master of Computer Applications (MCA)',
+    duration: '2024 - 2026',
+    grade: 'CGPA: 8.6',
+  },
+  {
+    id: '2',
+    institution: "St Joseph's University",
+    degree: 'Bachelor of Computer Applications (BCA)',
+    duration: '2021 - 2024',
+    grade: 'CGPA: 7.8',
+  },
+];
+
+/** How skills are grouped on the home page. Every skill name must appear exactly once. */
+export const skillGroups: { label: string; items: string[] }[] = [
+  { label: 'languages', items: ['TypeScript', 'JavaScript', 'Python', 'C/C++'] },
+  { label: 'frontend', items: ['ReactJS', 'Tailwind CSS'] },
+  { label: 'backend & apis', items: ['Node.js', 'Express.js', 'REST APIs', 'WebSockets'] },
+  { label: 'databases', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'] },
+  { label: 'ai & agents', items: ['MCP', 'RAG-aware Tooling'] },
+  { label: 'cloud & devops', items: ['AWS', 'Vercel', 'Docker', 'GitHub Actions', 'Git'] },
 ];

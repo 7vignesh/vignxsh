@@ -1,9 +1,16 @@
 // Types and interfaces for the portfolio website
 
+export type ProjectCategory = 'ai' | 'full-stack' | 'tools';
+
 export interface Project {
   id: string;
+  /** URL segment for /projects/[slug]; must be unique. */
+  slug: string;
   title: string;
+  category: ProjectCategory;
   description: string[];
+  /** Path under /public, e.g. '/projects/stackforge.png'. Falls back to a generated visual. */
+  screenshot?: string;
   image?: string;
   techStack: string[];
   githubUrl?: string;
@@ -31,21 +38,18 @@ export interface Experience {
   techStack?: string[];
 }
 
+export interface Education {
+  id: string;
+  institution: string;
+  degree: string;
+  duration: string;
+  grade: string;
+}
+
 export interface SocialLink {
   name: string;
   url: string;
   icon: string;
-}
-
-export interface ContactFormData {
-  name: string;
-  email: string;
-  message: string;
-}
-
-export interface NavItem {
-  label: string;
-  href: string;
 }
 
 export interface PersonalInfo {
