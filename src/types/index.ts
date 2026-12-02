@@ -46,6 +46,18 @@ export interface Education {
   grade: string;
 }
 
+export interface Hackathon {
+  id: string;
+  event: string;
+  eventUrl?: string;
+  /** Short label, e.g. a category or sponsor. */
+  tag: string;
+  project: string;
+  summary: string;
+  techStack: string[];
+  links: { label: string; url: string }[];
+}
+
 export interface SocialLink {
   name: string;
   url: string;

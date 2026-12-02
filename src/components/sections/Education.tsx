@@ -11,7 +11,7 @@ export function Education() {
       className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-32"
     >
       <SectionHeader
-        index="06"
+        index="07"
         kicker="education"
         title="education"
         id="education-title"

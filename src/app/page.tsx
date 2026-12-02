@@ -1,4 +1,4 @@
-import { Hero, About, Experience, OpenSource, Projects, Skills, Education } from '@/components/sections';
+import { Hero, About, Experience, OpenSource, Projects, Hackathons, Skills, Education } from '@/components/sections';
 
 export default function Home() {
   return (
@@ -8,6 +8,7 @@ export default function Home() {
       <Experience />
       <OpenSource />
       <Projects />
+      <Hackathons />
       <Skills />
       <Education />
     </>

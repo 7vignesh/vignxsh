@@ -29,6 +29,7 @@ export const homeSections = [
   { label: 'experience', id: 'experience' },
   { label: 'open source', id: 'open-source' },
   { label: 'projects', id: 'projects' },
+  { label: 'hackathons', id: 'hackathons' },
   { label: 'skills', id: 'skills' },
   { label: 'education', id: 'education' },
 ] as const;

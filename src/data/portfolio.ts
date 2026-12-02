@@ -1,4 +1,4 @@
-import { Project, Skill, Experience, SocialLink, PersonalInfo, Education } from '@/types';
+import { Project, Skill, Experience, SocialLink, PersonalInfo, Education, Hackathon } from '@/types';
 
 export const personalInfo: PersonalInfo = {
   name: 'Vignesh',
@@ -273,6 +273,38 @@ export const socialLinks: SocialLink[] = [
     name: 'X',
     url: 'https://x.com/Vignesh7123',
     icon: 'x',
+  },
+];
+
+export const hackathons: Hackathon[] = [
+  {
+    id: 'kiroween-2026',
+    event: 'Kiroween 2026',
+    eventUrl: 'https://kiroween.devpost.com/',
+    tag: 'Frankenstein category',
+    project: 'Warden',
+    summary:
+      'Browser game that teaches indirect prompt injection, excessive agency and confused-deputy attacks on AI agents. You forge the logs and tickets an AI warden reads, and a deterministic engine decides whether the vault opens. Runs fully client-side, with an optional in-browser WebGPU model.',
+    techStack: ['TypeScript', 'WebGPU', 'web-llm', 'Kiro specs', 'MCP', 'fast-check'],
+    links: [
+      { label: 'play live', url: 'https://7vignesh.github.io/warden/' },
+      { label: 'demo video', url: 'https://youtu.be/CdetlAAuGM0' },
+      { label: 'github', url: 'https://github.com/7vignesh/warden' },
+    ],
+  },
+  {
+    id: 'ready-spec-ship',
+    event: 'Ready, Spec, Ship',
+    tag: 'sponsored by Kiro',
+    project: 'SpecTruth',
+    summary:
+      'Spec conformance verifier for Kiro projects. When an agent marks a spec task complete, SpecTruth audits that claim against the acceptance criteria and blocks the ship if the code does not back it up. Published on npm.',
+    techStack: ['TypeScript', 'Node.js', 'Kiro specs', 'npm'],
+    links: [
+      { label: 'live', url: 'https://spectruth.vercel.app' },
+      { label: 'npm', url: 'https://www.npmjs.com/package/spectruth' },
+      { label: 'github', url: 'https://github.com/7vignesh/spectruth' },
+    ],
   },
 ];
 

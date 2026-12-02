@@ -13,7 +13,7 @@ export function Skills() {
       aria-labelledby="skills-title"
       className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28"
     >
-      <SectionHeader index="05" kicker="tools of the trade" title="stack" id="skills-title" />
+      <SectionHeader index="06" kicker="tools of the trade" title="stack" id="skills-title" />
 
       <Reveal stagger={0.07}>
         <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">

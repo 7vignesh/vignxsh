@@ -1,11 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import { setMediaQueries } from '@/test/setup';
-import { education, experiences, personalInfo, skills, skillGroups } from '@/data/portfolio';
+import { education, experiences, hackathons, personalInfo, skills, skillGroups } from '@/data/portfolio';
 import { getAllProjects, getOssStats } from '@/lib/content';
 import { About } from './About';
 import { Experience } from './Experience';
 import { Skills } from './Skills';
 import { Education } from './Education';
+import { Hackathons } from './Hackathons';
 import { Timeline } from '@/components/experience/Timeline';
 
 beforeEach(() => setMediaQueries({ '(prefers-reduced-motion: reduce)': true }));
@@ -84,5 +85,15 @@ describe('Education', () => {
     render(<Education />);
     for (const e of education) expect(screen.getByText(e.degree)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /on the timeline/i })).toHaveAttribute('href', '/experience#education');
+  });
+});
+
+describe('Hackathons', () => {
+  it('renders each project with its links', () => {
+    render(<Hackathons />);
+    for (const h of hackathons) {
+      expect(screen.getByText(h.project)).toBeInTheDocument();
+      for (const l of h.links) expect(document.querySelector(`a[href="${l.url}"]`)).not.toBeNull();
+    }
   });
 });
