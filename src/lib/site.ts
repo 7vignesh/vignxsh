@@ -21,6 +21,7 @@ export const siteRoutes: SiteRoute[] = [
   { label: 'projects', href: '/projects', command: 'ls ~/projects' },
   { label: 'open source', href: '/open-source', command: 'git log --author=vignesh' },
   { label: 'experience', href: '/experience', command: 'cat experience.log' },
+  { label: 'hackathons', href: '/hackathons', command: 'ls ~/hackathons' },
 ];
 
 /** Anchors on the home page, for the command palette. */

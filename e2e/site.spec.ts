@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const ROUTES = ['/', '/projects', '/projects/stackforge', '/open-source', '/experience'];
+const ROUTES = ['/', '/projects', '/projects/stackforge', '/open-source', '/experience', '/hackathons'];
 
 function collectErrors(page: Page) {
   const errors: string[] = [];
