@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "username": "7vignesh",
+  "generatedAt": "2026-12-13T23:33:09Z",
+  "source": "GitHub GraphQL search API, public pull requests to repositories not owned by the user",
+  "mergedPullRequests": [
+    {
+      "repository": "Agent-Field/CodeAF",
+      "number": 2097,
+      "title": "session: a worker may not replace the git metadata of the folder it was given (#1351)",
+      "url": "https://github.com/Agent-Field/CodeAF/pull/2097",
+      "mergedAt": "2026-11-23T16:11:51Z"
+    },
+    {
+      "repository": "Agent-Field/CodeAF",
+      "number": 2852,
+      "title": "approval: a recursive delete asks in any spelling, and a no covers the act (#2813)",
+      "url": "https://github.com/Agent-Field/CodeAF/pull/2852",
+      "mergedAt": "2026-11-23T14:29:13Z"
+    },
+    {
+      "repository": "Agent-Field/CodeAF",
+      "number": 2674,
+      "title": "chat: one approval vocabulary - tool approvals, ask / allow / block (#1301)",
+      "url": "https://github.com/Agent-Field/CodeAF/pull/2674",
+      "mergedAt": "2026-11-23T14:23:38Z"
+    },
+    {
+      "repository": "Agent-Field/CodeAF",
+      "number": 1886,
+      "title": "docs: the tasks manual points task.parallel at Tasks, not Spending (#1454)",
+      "url": "https://github.com/Agent-Field/CodeAF/pull/1886",
+      "mergedAt": "2026-11-02T15:01:21Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1124,
+      "title": "fix(control-plane): return 503 for transient storage errors during DID resolution (#1087)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1124",
+      "mergedAt": "2026-10-27T12:59:07Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1092,
+      "title": "feat: configurable PromptTemplates layer across Python/TS/Go SDKs (#229)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1092",
+      "mergedAt": "2026-10-20T14:10:07Z"
+    },
+    {
+      "repository": "Agent-Field/CodeAF",
+      "number": 1842,
+      "title": "session: the daily spend ceiling binds task and errand turns too (#1546)",
+      "url": "https://github.com/Agent-Field/CodeAF/pull/1842",
+      "mergedAt": "2026-10-19T00:39:20Z"
+    },
+    {
+      "repository": "Agent-Field/CodeAF",
+      "number": 1796,
+      "title": "census: the call row carries the demanded set, so served != lane means what it says again (#969)",
+      "url": "https://github.com/Agent-Field/CodeAF/pull/1796",
+      "mergedAt": "2026-10-15T16:10:34Z"
+    },
+    {
+      "repository": "Agent-Field/CodeAF",
+      "number": 1746,
+      "title": "chat: a bare number-and-period reply draws instead of vanishing (#1072)",
+      "url": "https://github.com/Agent-Field/CodeAF/pull/1746",
+      "mergedAt": "2026-10-08T14:18:27Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1074,
+      "title": "feat(go-sdk): add harness doctor preflight and provider availability specs (#685)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1074",
+      "mergedAt": "2026-09-26T13:13:15Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1063,
+      "title": "fix(control-plane): don't reap a parent whose child just finished (#1059)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1063",
+      "mergedAt": "2026-09-21T20:30:17Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1052,
+      "title": "ci(python-sdk): enforce mypy with module-by-module allowlist ratchet (#971)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1052",
+      "mergedAt": "2026-09-18T14:44:50Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1057,
+      "title": "feat(go-sdk): add Cursor CLI harness provider (#293)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1057",
+      "mergedAt": "2026-09-15T13:14:57Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1049,
+      "title": "fix(go-sdk): make harness schema path tests OS-portable",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1049",
+      "mergedAt": "2026-09-10T13:14:53Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1035,
+      "title": "fix(sdk/python): coerce complex pydantic type hints in reasoner args",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1035",
+      "mergedAt": "2026-09-09T15:30:01Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1041,
+      "title": "fix(control-plane): compare execution timestamps by instant on SQLite (#1040)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1041",
+      "mergedAt": "2026-09-06T13:16:10Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1009,
+      "title": "feat(sdk/go): add AI rate limiter with backoff and circuit breaker",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1009",
+      "mergedAt": "2026-08-31T13:51:28Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1015,
+      "title": "test(handlers): cover discovery.go filter parsing helpers",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1015",
+      "mergedAt": "2026-08-31T13:47:34Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1014,
+      "title": "test(events): cover node/exec/reasoner publish + dedupe helpers",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1014",
+      "mergedAt": "2026-08-31T13:47:34Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1012,
+      "title": "test(storage): add composite-PK migration + autoMigrateSchema tests",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1012",
+      "mergedAt": "2026-08-30T13:57:56Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 996,
+      "title": "fix(control-plane): skip disk payload writes in postgres storage mode",
+      "url": "https://github.com/Agent-Field/agentfield/pull/996",
+      "mergedAt": "2026-08-28T14:00:17Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 975,
+      "title": "refactor(handlers): split execute.go into focused files (3048 -> 807 LOC)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/975",
+      "mergedAt": "2026-08-27T13:32:46Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 959,
+      "title": "refactor(storage): split local.go into focused files (9009 -> 5917 LOC)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/959",
+      "mergedAt": "2026-08-26T13:06:21Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 958,
+      "title": "fix(sdk/go): propagate caller context through MemoryBackend interface",
+      "url": "https://github.com/Agent-Field/agentfield/pull/958",
+      "mergedAt": "2026-08-25T13:32:46Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 952,
+      "title": "feat(control-plane): add per-key rate limiting on hot endpoints",
+      "url": "https://github.com/Agent-Field/agentfield/pull/952",
+      "mergedAt": "2026-08-24T13:19:45Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 945,
+      "title": "fix(execute): propagate agent 4xx in async lane instead of blanket 502",
+      "url": "https://github.com/Agent-Field/agentfield/pull/945",
+      "mergedAt": "2026-08-23T13:36:49Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 943,
+      "title": "fix(execute): resolve webhook not triggering on async status callback (#936)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/943",
+      "mergedAt": "2026-08-22T13:15:49Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 917,
+      "title": "feat(examples): triggers-demo-go end-to-end demo + Go skill docs (#516)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/917",
+      "mergedAt": "2026-08-15T13:07:23Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 915,
+      "title": "feat(sdk/go): trigger test helpers + fixture library (#515)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/915",
+      "mergedAt": "2026-08-13T13:05:42Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 914,
+      "title": "feat(sdk/go): dispatch envelope unwrap + Context injection (#514)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/914",
+      "mergedAt": "2026-08-13T13:05:42Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 906,
+      "title": "feat(sdk/go): triggers package + OnEvent/OnSchedule sugar (#513)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/906",
+      "mergedAt": "2026-08-12T16:29:43Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 904,
+      "title": "fix(sdk/python): add lock timeouts + offload blocking requests fallback (#620)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/904",
+      "mergedAt": "2026-08-12T16:29:43Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 799,
+      "title": "fix(sdk/python): resolve ResultCache cross-loop deadlock (#623)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/799",
+      "mergedAt": "2026-08-10T13:41:16Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 899,
+      "title": "fix(sdk/python): replace bare asyncio.run() with loop-aware helpers (#620)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/899",
+      "mergedAt": "2026-08-10T13:05:42Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 812,
+      "title": "chore(sdk/python): enable ruff ASYNC lint rules to gate async/blocking hazards (#620)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/812",
+      "mergedAt": "2026-08-05T13:30:38Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 796,
+      "title": "feat(sdk/typescript): trigger system parity — dispatch, sugar, testing, demo",
+      "url": "https://github.com/Agent-Field/agentfield/pull/796",
+      "mergedAt": "2026-07-19T17:38:48Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 790,
+      "title": "fix(security): SSRF protection for approval callback_url (#435)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/790",
+      "mergedAt": "2026-07-19T17:38:48Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 794,
+      "title": "test(sdk/python): expand verification.py coverage to 100% (#398)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/794",
+      "mergedAt": "2026-07-18T14:50:50Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 743,
+      "title": "feat(sdk/ts): add trigger types, factories, and registration plumbing",
+      "url": "https://github.com/Agent-Field/agentfield/pull/743",
+      "mergedAt": "2026-07-15T17:14:22Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 724,
+      "title": "fix(sdk/go): rewrite max_tokens to max_completion_tokens for newer OpenAI models",
+      "url": "https://github.com/Agent-Field/agentfield/pull/724",
+      "mergedAt": "2026-07-15T17:13:17Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 717,
+      "title": "fix(control-plane): add timestamp freshness checks to prevent webhook replay attacks",
+      "url": "https://github.com/Agent-Field/agentfield/pull/717",
+      "mergedAt": "2026-07-09T15:56:20Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 3821,
+      "title": "fix(delivery): align error shapes across messaging delivery modules",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/3821",
+      "mergedAt": "2026-07-07T20:55:10Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 716,
+      "title": " fix(control-plane): flush SSE headers immediately in memory events handler",
+      "url": "https://github.com/Agent-Field/agentfield/pull/716",
+      "mergedAt": "2026-07-06T14:45:56Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 715,
+      "title": "fix(control-plane): implement graceful shutdown on SIGTERM/SIGINT",
+      "url": "https://github.com/Agent-Field/agentfield/pull/715",
+      "mergedAt": "2026-07-04T13:03:39Z"
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 701,
+      "title": "fix(control-plane): prevent structured logs from leaking execution payloads",
+      "url": "https://github.com/Agent-Field/agentfield/pull/701",
+      "mergedAt": "2026-07-03T18:45:43Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 2222,
+      "title": "feat(scheduler): add cron-driven scheduled deliveries to messaging providers",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/2222",
+      "mergedAt": "2026-05-22T12:53:22Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 1714,
+      "title": "feat(messaging): add identity model, DM pairing, and tool approval metadata",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/1714",
+      "mergedAt": "2026-05-12T12:13:20Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 1570,
+      "title": "fix(synthetic-tests): skip E2E tests gracefully when LLM credentials are missing",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/1570",
+      "mergedAt": "2026-05-08T06:23:42Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 1404,
+      "title": " feat(interactive-shell): run_cli_command supports full opensre subcommand surface",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/1404",
+      "mergedAt": "2026-05-08T05:33:14Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 977,
+      "title": "feat(alerts): normalize incoming payloads to OpenSRE canonical format",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/977",
+      "mergedAt": "2026-05-01T12:42:10Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 1017,
+      "title": "test(tools): add unit tests for Bitbucket tools",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/1017",
+      "mergedAt": "2026-04-29T20:02:49Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 958,
+      "title": "refactor(wizard): split integration health validators into grouped modules",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/958",
+      "mergedAt": "2026-04-29T10:00:42Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 1037,
+      "title": "refactor(tools): centralize code-host unavailable payload for code-host tools",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/1037",
+      "mergedAt": "2026-04-28T13:32:56Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 1015,
+      "title": "test(cli): add direct unit tests for CLI layout renderers",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/1015",
+      "mergedAt": "2026-04-28T11:09:34Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 1007,
+      "title": "test(tools): add unit tests for Azure Monitor Logs tool",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/1007",
+      "mergedAt": "2026-04-27T20:20:51Z"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "number": 957,
+      "title": "refactor(wizard): migrate Slack webhook validation from requests to httpx",
+      "url": "https://github.com/Tracer-Cloud/opensre/pull/957",
+      "mergedAt": "2026-04-25T22:39:45Z"
+    },
+    {
+      "repository": "ritik0506/ADVAYA",
+      "number": 1,
+      "title": "DB URI",
+      "url": "https://github.com/ritik0506/ADVAYA/pull/1",
+      "mergedAt": "2026-02-10T09:58:11Z"
+    }
+  ],
+  "openPullRequests": [
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1281,
+      "title": "fix(control-plane): count every active run in the load snapshot (#1274)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1281",
+      "createdAt": "2026-12-07T22:32:15Z",
+      "draft": false
+    },
+    {
+      "repository": "Agent-Field/agentfield",
+      "number": 1280,
+      "title": "fix(sdk/python): exclude FastAPI 0.163-0.165.1 (500 on every request with opentelemetry-api >= 1.46) (#1271)",
+      "url": "https://github.com/Agent-Field/agentfield/pull/1280",
+      "createdAt": "2026-12-07T22:15:03Z",
+      "draft": false
+    },
+    {
+      "repository": "supabase/supabase",
+      "number": 49560,
+      "title": "fix(studio): only update clicked column for composite FK inline edits",
+      "url": "https://github.com/supabase/supabase/pull/49560",
+      "createdAt": "2026-08-25T19:07:35Z",
+      "draft": false
+    },
+    {
+      "repository": "supabase/supabase-js",
+      "number": 2445,
+      "title": "fix(postgrest): add typed column inference for order() with referencedTable",
+      "url": "https://github.com/supabase/supabase-js/pull/2445",
+      "createdAt": "2026-06-11T20:34:46Z",
+      "draft": false
+    },
+    {
+      "repository": "RocketChat/EmbeddedChat",
+      "number": 1285,
+      "title": "# Fix OAuth callback crash on malformed `state` parameter  ",
+      "url": "https://github.com/RocketChat/EmbeddedChat/pull/1285",
+      "createdAt": "2026-04-20T13:55:23Z",
+      "draft": false
+    },
+    {
+      "repository": "tsperf/tracer",
+      "number": 51,
+      "title": "fix: virtualize tree children to fix UI lag with many nodes (Fixes #47)",
+      "url": "https://github.com/tsperf/tracer/pull/51",
+      "createdAt": "2026-04-05T20:09:59Z",
+      "draft": false
+    },
+    {
+      "repository": "RocketChat/EmbeddedChat",
+      "number": 1233,
+      "title": "Improve Playwright test coverage and stability for EmbeddedChat  (#1227)",
+      "url": "https://github.com/RocketChat/EmbeddedChat/pull/1233",
+      "createdAt": "2026-03-21T14:24:03Z",
+      "draft": false
+    },
+    {
+      "repository": "RocketChat/EmbeddedChat",
+      "number": 1221,
+      "title": "Refactor chatinput structured state 1132",
+      "url": "https://github.com/RocketChat/EmbeddedChat/pull/1221",
+      "createdAt": "2026-03-18T19:52:04Z",
+      "draft": false
+    },
+    {
+      "repository": "CSI-CATT-2025/Book-Store-App-Hacktoberfest-2025",
+      "number": 2,
+      "title": "feat: Improve Contact Us page UI and functionality",
+      "url": "https://github.com/CSI-CATT-2025/Book-Store-App-Hacktoberfest-2025/pull/2",
+      "createdAt": "2025-10-08T21:17:53Z",
+      "draft": false
+    },
+    {
+      "repository": "ctrixcode/Ctrix-Chat-App",
+      "number": 44,
+      "title": "Fix: Correct Firebase environment variable names",
+      "url": "https://github.com/ctrixcode/Ctrix-Chat-App/pull/44",
+      "createdAt": "2025-10-08T21:01:45Z",
+      "draft": false
+    },
+    {
+      "repository": "DHEERAJHARODE/Hacktoberfest2025-Open-source-",
+      "number": 3011,
+      "title": "Add Potion Mixing Game - Fixes  #3004",
+      "url": "https://github.com/DHEERAJHARODE/Hacktoberfest2025-Open-source-/pull/3011",
+      "createdAt": "2025-10-03T21:28:05Z",
+      "draft": false
+    },
+    {
+      "repository": "RocketChat/EmbeddedChat",
+      "number": 1239,
+      "title": "[GSoC POC] ApiClient refactor + IAIAdapter interface — AI Integration proposal",
+      "url": "https://github.com/RocketChat/EmbeddedChat/pull/1239",
+      "createdAt": "2026-03-24T17:06:22Z",
+      "draft": true
+    }
+  ]
+}
