@@ -1,10 +1,9 @@
-import { openPullRequests } from '@/data/openSource';
 import {
   formatShortDate,
+  getContributionRepos,
   getOssStats,
   getRecentPrs,
   getRepoShortName,
-  groupPrsByRepo,
 } from '@/lib/content';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { CountUp } from '@/components/motion/CountUp';
@@ -15,7 +14,8 @@ import { TerminalWindow } from '@/components/ui/TerminalWindow';
 export function OpenSource() {
   const stats = getOssStats();
   const recent = getRecentPrs(6);
-  const groups = groupPrsByRepo();
+  // Repositories with merged work; open-only PRs are listed in full on /open-source.
+  const repos = getContributionRepos().filter((r) => r.merged > 0);
 
   return (
     <section
@@ -40,8 +40,9 @@ export function OpenSource() {
             </p>
             <p className="mt-4 font-mono text-sm text-fg">merged pull requests</p>
             <p className="mt-4 max-w-md leading-relaxed text-muted">
-              {stats.external} merged into projects I don&apos;t own, across {stats.repos} repositories —
-              fixes, features, refactors and test coverage. {stats.open} more in review at Supabase.
+              Merged into {stats.repos} repositories I don&apos;t own: fixes, features, refactors and test
+              coverage.
+              {stats.open > 0 && ` ${stats.open} more ${stats.open === 1 ? 'is' : 'are'} open.`}
             </p>
           </Reveal>
 
@@ -75,11 +76,11 @@ export function OpenSource() {
       </div>
 
       <Marquee label="Repositories contributed to" className="mt-16 border-y border-line py-5" duration={32}>
-        {[
-          ...groups.map((g) => ({ name: g.displayName, meta: `${g.pullRequests.length} merged` })),
-          { name: 'supabase / supabase-js', meta: `${openPullRequests.length} in review` },
-        ].map((r) => (
-          <span key={r.name} className="mx-6 inline-flex items-baseline gap-3 whitespace-nowrap md:mx-8">
+        {repos.map((r) => ({
+          name: r.displayName,
+          meta: [r.merged > 0 && `${r.merged} merged`, r.open > 0 && `${r.open} open`].filter(Boolean).join(' · '),
+        })).map((r) => (
+          <span key={r.name} className="mx-6 inline-flex items-baseline gap-3 whitespace-nowrap motion-reduce:whitespace-normal md:mx-8">
             <span className="text-xl font-semibold tracking-tight md:text-3xl">{r.name}</span>
             <span className="font-mono text-xs text-subtle">{r.meta}</span>
             <span aria-hidden="true" className="ml-6 text-accent motion-reduce:hidden md:ml-8">

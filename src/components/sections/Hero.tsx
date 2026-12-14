@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useRef } from 'react';
-import { personalInfo, education } from '@/data/portfolio';
-import { formatShortDate, getOssStats, getRecentPrs, getRepoDisplayName } from '@/lib/content';
+import { personalInfo } from '@/data/portfolio';
+import { formatShortDate, getLatestMerge, getOssStats, getRepoDisplayName } from '@/lib/content';
 import { gsap, SplitText, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { useFinePointer, useReducedMotion } from '@/hooks/useMediaQuery';
 import { Magnetic } from '@/components/motion/Magnetic';
@@ -11,7 +11,7 @@ import { ArrowRight, ArrowUpRight } from '@/components/ui/icons';
 import { siteConfig } from '@/lib/site';
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/_#$';
-const latestPr = getRecentPrs(1)[0];
+const latestPr = getLatestMerge();
 const oss = getOssStats();
 
 export function Hero() {
@@ -80,28 +80,46 @@ export function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-7xl">
-        {/* now.log — desktop only, decorative summary of what's current */}
+        {/* now.log (desktop only): what I am working on right now, built from the same data as the rest of the page */}
         <div
           data-hero-fade
           data-reveal=""
-          className="absolute right-10 top-28 hidden w-[340px] rounded-2xl border border-line bg-elev/80 p-4 font-mono text-xs backdrop-blur xl:block"
+          className="absolute right-10 top-28 hidden w-[360px] rounded-2xl border border-line bg-elev/80 p-4 font-mono text-xs backdrop-blur xl:block"
         >
           <p className="mb-3 text-subtle">~/now.log</p>
           <ul className="space-y-2 text-muted">
             <li>
-              <span className="text-accent">▸</span> latest merge in{' '}
-              <span className="text-fg">{getRepoDisplayName(latestPr.repository)}</span>
-              <span className="block pl-3 text-subtle">
-                #{latestPr.number} · {formatShortDate(latestPr.mergedAt)}
-              </span>
+              <span className="text-accent">▸</span> maintaining{' '}
+              <Link href="/projects/fossel" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent">
+                Fossel
+              </Link>
+              <span className="block pl-3 text-subtle">persistent memory and lifecycle integrations for AI coding agents</span>
+            </li>
+            {latestPr && (
+              <li>
+                <span className="text-accent">▸</span> latest external merge
+                <span className="block pl-3">
+                  <a
+                    href={latestPr.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+                  >
+                    {getRepoDisplayName(latestPr.repository)} #{latestPr.number}
+                  </a>
+                  <span className="text-subtle"> · {formatShortDate(latestPr.mergedAt)}</span>
+                </span>
+              </li>
+            )}
+            <li>
+              <span className="text-accent">▸</span> <span className="text-fg">{oss.merged}</span> merged PRs across{' '}
+              <span className="text-fg">{oss.repos}</span> external repos
+              {oss.open > 0 && (
+                <span className="block pl-3 text-subtle">{oss.open} more open</span>
+              )}
             </li>
             <li>
-              <span className="text-accent">▸</span> <span className="text-fg">{oss.merged}</span> merged PRs
-              across <span className="text-fg">{oss.repos}</span> repos
-            </li>
-            <li>
-              <span className="text-accent">▸</span> {education[0].degree.replace(/ \(.*\)/, '')},{' '}
-              {education[0].duration.split(' - ')[1]}
+              <span className="text-accent">▸</span> {personalInfo.availability.toLowerCase()}
             </li>
           </ul>
         </div>
@@ -112,7 +130,7 @@ export function Hero() {
 
         <h1 id="hero-title" className="relative">
           <span className="sr-only">
-            {siteConfig.name}, {personalInfo.role}
+            {siteConfig.name}, {personalInfo.role}, {personalInfo.specialization}
           </span>
           <span
             aria-hidden="true"
@@ -130,16 +148,26 @@ export function Hero() {
           className="mt-4 font-mono text-sm text-fg md:text-lg"
         >
           <span className="text-accent">&gt;</span> {personalInfo.role.toLowerCase()} ·{' '}
-          {personalInfo.location?.toLowerCase()}
+          {personalInfo.specialization.toLowerCase()}
           <span aria-hidden="true" className="ml-1 animate-blink text-accent">
             ▍
           </span>
         </p>
 
         <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
-          <p data-hero-fade data-reveal="" className="min-h-[3lh] max-w-xl text-base leading-relaxed text-muted md:col-span-6 md:min-h-0 md:text-lg">
-            {personalInfo.tagline}.
-          </p>
+          <div data-hero-fade data-reveal="" className="md:col-span-6">
+            <p className="max-w-xl text-base leading-relaxed text-muted md:text-lg">{personalInfo.tagline}</p>
+            <p className="mt-5 flex items-center gap-2.5 font-mono text-xs text-muted md:text-sm">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-ok" />
+              </span>
+              <span>
+                {personalInfo.availability}
+                {personalInfo.location && <span className="text-subtle"> · {personalInfo.location}</span>}
+              </span>
+            </p>
+          </div>
 
           <div data-hero-fade data-reveal="" className="flex flex-wrap items-center gap-3 md:col-span-6 md:justify-end">
             <Magnetic>
@@ -150,6 +178,15 @@ export function Hero() {
               >
                 view projects
                 <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link
+                href="/open-source"
+                data-cursor="open"
+                className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 font-mono text-sm transition-colors hover:border-fg"
+              >
+                open source
               </Link>
             </Magnetic>
             {personalInfo.resumeUrl && (

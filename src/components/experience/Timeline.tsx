@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
+import { ArrowUpRight } from '@/components/ui/icons';
 
 export interface TimelineEntry {
   id: string;
@@ -13,6 +14,7 @@ export interface TimelineEntry {
   summary?: string;
   highlights?: string[];
   tags?: string[];
+  links?: { label: string; url: string }[];
 }
 
 /**
@@ -131,6 +133,29 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
                     </li>
                   ))}
                 </ul>
+              )}
+              {entry.links && entry.links.length > 0 && (
+                <div className="mt-6">
+                  <h4 className="font-mono text-xs text-subtle">
+                    <span className="text-accent">##</span> merged work
+                  </h4>
+                  <ul className="mt-3 space-y-2">
+                    {entry.links.map((l) => (
+                      <li key={l.url}>
+                        <a
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="open ↗"
+                          className="group inline-flex items-baseline gap-2 text-sm text-muted transition-colors hover:text-fg"
+                        >
+                          <span>{l.label}</span>
+                          <ArrowUpRight size={12} className="shrink-0 self-center text-subtle group-hover:text-accent" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {entry.tags && entry.tags.length > 0 && (
                 <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">

@@ -1,14 +1,12 @@
 import { ImageResponse } from 'next/og';
-import { getOssStats } from '@/lib/content';
 import { personalInfo } from '@/data/portfolio';
 
-export const alt = 'Vignesh Gopikrishnan · Full Stack AI Engineer';
+export const alt = 'Vignesh Gopikrishnan · Full-Stack Engineer · AI Infrastructure & Developer Tools';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 /** Default social card, generated at build time. */
 export default function OpengraphImage() {
-  const { merged } = getOssStats();
   return new ImageResponse(
     (
       <div
@@ -35,9 +33,12 @@ export default function OpengraphImage() {
             <span style={{ color: '#5b8cff', marginRight: 16 }}>&gt;</span>
             {personalInfo.role.toLowerCase()}
           </div>
+          <div style={{ display: 'flex', fontSize: 26, marginTop: 14, color: '#a1a1aa' }}>
+            {personalInfo.specialization.toLowerCase()}
+          </div>
         </div>
         <div style={{ display: 'flex', fontSize: 26, color: '#a1a1aa' }}>
-          {merged} merged open-source PRs · MCP tooling · agent systems
+          maintainer of Fossel · MCP tooling · open-source contributor
         </div>
       </div>
     ),

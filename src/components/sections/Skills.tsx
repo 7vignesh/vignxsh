@@ -1,12 +1,9 @@
-import { skillGroups } from '@/data/portfolio';
+import { playgroundSkills, skillGroups } from '@/data/portfolio';
 import { SectionHeader } from '@/components/layout/SectionHeader';
 import { Reveal } from '@/components/motion/Reveal';
 import { SkillPlaygroundLazy } from './SkillPlaygroundLazy';
 
 export function Skills() {
-  // A curated handful for the playground, not the whole list.
-  const playground = ['TypeScript', 'Node.js', 'ReactJS', 'PostgreSQL', 'MCP', 'Docker', 'Redis', 'AWS', 'Python', 'Git'];
-
   return (
     <section
       id="skills"
@@ -18,7 +15,11 @@ export function Skills() {
       <Reveal stagger={0.07}>
         <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => (
-            <li key={group.label} data-reveal-item className="flex flex-col gap-4 bg-bg p-6 md:p-7">
+            <li
+              key={group.label}
+              data-reveal-item
+              className={`flex flex-col gap-4 bg-bg p-6 md:p-7 ${group.wide ? 'sm:col-span-2' : ''}`}
+            >
               <h3 className="flex items-center justify-between font-mono text-xs text-muted">
                 <span>
                   <span className="text-accent">{String(i + 1).padStart(2, '0')}</span> {group.label}
@@ -40,7 +41,7 @@ export function Skills() {
         </ul>
       </Reveal>
 
-      <SkillPlaygroundLazy items={playground} />
+      <SkillPlaygroundLazy items={playgroundSkills} />
     </section>
   );
 }

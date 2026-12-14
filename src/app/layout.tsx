@@ -8,6 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ClientChrome } from '@/components/layout/ClientChrome';
 import { ViewTransition } from '@/components/motion/ViewTransition';
 import { siteConfig } from '@/lib/site';
+import { JsonLd } from '@/components/layout/JsonLd';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
@@ -17,14 +18,16 @@ export const metadata: Metadata = {
   title: { default: siteConfig.title, template: `%s · ${siteConfig.name}` },
   description: siteConfig.description,
   keywords: [
-    'Full Stack AI Engineer',
+    'Full-Stack Engineer',
+    'AI Infrastructure',
+    'Developer Tools',
     'TypeScript',
     'Node.js',
     'React',
-    'MCP',
+    'Model Context Protocol',
     'AI agents',
     'Open source',
-    'Portfolio',
+    'Fossel',
     'Bangalore',
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
@@ -62,6 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="grain min-h-screen bg-bg text-fg antialiased">
+        <JsonLd />
         {/* Flags JS so scroll-reveal content can start hidden (see globals.css). */}
         <Script id="js-flag" strategy="beforeInteractive">
           {`document.documentElement.classList.add('js')`}

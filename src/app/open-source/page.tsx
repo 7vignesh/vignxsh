@@ -7,24 +7,24 @@ import { OssExplorer } from '@/components/open-source/OssExplorer';
 export const metadata: Metadata = {
   title: 'Open Source',
   description:
-    'Merged pull requests by Vignesh Gopikrishnan to Agent-Field, OpenSRE and more: fixes, features, refactors and tests.',
+    'Merged and open pull requests by Vignesh Gopikrishnan to repositories he does not own, including AgentField, CodeAF and OpenSRE. Updated from the GitHub API.',
   alternates: { canonical: '/open-source' },
 };
 
 export default function OpenSourcePage() {
   const s = getOssStats();
   const stats = [
-    { label: 'merged', value: s.merged },
-    { label: 'external', value: s.external },
-    { label: 'repositories', value: s.repos },
-    { label: 'in review', value: s.open },
+    { label: 'merged external pull requests', value: s.merged },
+    { label: 'external repositories', value: s.repos },
+    { label: 'open external pull requests', value: s.open },
+    { label: 'maintained projects', value: s.maintained },
   ];
 
   return (
     <>
       <PageHeader command="git log --author=vignesh --merged" title="open source">
-        Fixes, features, refactors and test coverage shipped to other people&apos;s codebases — every
-        entry links to the pull request on GitHub.
+        Fixes, features, refactors and test coverage shipped to other people&apos;s codebases. Every
+        entry links to the pull request on GitHub. My own repositories are not counted here.
       </PageHeader>
 
       <dl className="mx-auto mb-20 grid max-w-7xl grid-cols-2 gap-px px-5 md:grid-cols-4 md:px-10">

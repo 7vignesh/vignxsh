@@ -2,11 +2,13 @@
 
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { useMemo, useState } from 'react';
-import { advayaDirectCommits, openPullRequests } from '@/data/openSource';
-import { formatShortDate, getRepoShortName, groupPrsByRepo } from '@/lib/content';
+import { advayaDirectCommits } from '@/data/openSource';
+import { formatShortDate, getOpenPrsByRepo, getRepoShortName, groupPrsByRepo } from '@/lib/content';
 import { ArrowUpRight } from '@/components/ui/icons';
 
 const groups = groupPrsByRepo();
+const openGroups = getOpenPrsByRepo();
+const openTotal = openGroups.reduce((n, g) => n + g.pullRequests.length, 0);
 const ALL = 'all';
 
 /** Full merged-PR log with animated per-repo filtering. */
@@ -106,24 +108,30 @@ export function OssExplorer() {
         <div className="mt-24 grid gap-12 lg:grid-cols-2">
           <section aria-labelledby="review-title">
             <h2 id="review-title" className="border-b border-line pb-4 font-mono text-sm text-muted">
-              <span className="text-accent">##</span> in review · supabase/supabase-js
+              <span className="text-accent">##</span> open {'\u00b7'} {openTotal} awaiting review
             </h2>
-            <ul className="divide-y divide-line">
-              {openPullRequests.map((pr) => (
-                <li key={pr.url}>
-                  <a
-                    href={pr.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-baseline gap-4 px-2 py-4 transition-colors hover:bg-accent-soft"
-                  >
-                    <span className="shrink-0 rounded-full bg-ok/15 px-2 py-0.5 font-mono text-xs text-ok">open</span>
-                    <span className="flex-1">{pr.title}</span>
-                    <span className="font-mono text-xs text-subtle">#{pr.number}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {openGroups.length === 0 && <p className="mt-4 text-sm text-muted">No open pull requests right now.</p>}
+            {openGroups.map((g) => (
+              <div key={g.repository} className="mt-4">
+                <h3 className="px-2 font-mono text-xs text-subtle">{g.displayName}</h3>
+                <ul className="divide-y divide-line">
+                  {g.pullRequests.map((pr) => (
+                    <li key={pr.url}>
+                      <a
+                        href={pr.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-baseline gap-4 px-2 py-3 transition-colors hover:bg-accent-soft"
+                      >
+                        <span className="shrink-0 rounded-full bg-ok/15 px-2 py-0.5 font-mono text-xs text-ok">open</span>
+                        <span className="flex-1">{pr.title}</span>
+                        <span className="font-mono text-xs text-subtle">#{pr.number}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </section>
 
           <section aria-labelledby="commits-title">

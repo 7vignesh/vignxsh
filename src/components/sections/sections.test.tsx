@@ -1,6 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import { setMediaQueries } from '@/test/setup';
-import { education, experiences, hackathons, personalInfo, skills, skillGroups } from '@/data/portfolio';
+import {
+  education,
+  experiences,
+  hackathons,
+  personalInfo,
+  playgroundSkills,
+  skills,
+  skillGroups,
+} from '@/data/portfolio';
 import { getAllProjects, getOssStats } from '@/lib/content';
 import { About } from './About';
 import { Experience } from './Experience';
@@ -14,13 +22,18 @@ beforeEach(() => setMediaQueries({ '(prefers-reduced-motion: reduce)': true }));
 describe('About', () => {
   it('renders the full bio and stats from the selectors', () => {
     render(<About />);
-    expect(screen.getByText(personalInfo.bio)).toBeInTheDocument();
+    for (const paragraph of personalInfo.bio) expect(screen.getByText(paragraph)).toBeInTheDocument();
     const stats = getOssStats();
-    const dl = screen.getByText('merged pull requests').closest('div')!;
-    expect(dl).toHaveTextContent(String(stats.merged));
-    expect(screen.getByText('projects built & shipped').closest('div')).toHaveTextContent(
-      String(getAllProjects().length),
+    expect(screen.getByText('merged pull requests to external projects').closest('div')).toHaveTextContent(
+      String(stats.merged),
     );
+    expect(screen.getByText('external repositories contributed to').closest('div')).toHaveTextContent(
+      String(stats.repos),
+    );
+    expect(screen.getByText('open-source projects I maintain').closest('div')).toHaveTextContent(
+      String(stats.maintained),
+    );
+    expect(screen.getByText('projects built').closest('div')).toHaveTextContent(String(getAllProjects().length));
   });
 });
 
@@ -53,6 +66,12 @@ describe('Skills', () => {
     const grouped = skillGroups.flatMap((g) => g.items);
     expect(new Set(grouped).size).toBe(grouped.length);
     expect([...grouped].sort()).toEqual(skills.map((s) => s.name).sort());
+    for (const s of skills) expect(skillGroups.find((g) => g.label === s.group)?.items).toContain(s.name);
+  });
+
+  it('the playground only uses known skills', () => {
+    const names = new Set(skills.map((s) => s.name));
+    for (const p of playgroundSkills) expect(names.has(p)).toBe(true);
   });
 
   it('renders each group with a heading', () => {

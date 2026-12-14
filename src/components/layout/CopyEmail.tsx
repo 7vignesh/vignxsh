@@ -28,12 +28,12 @@ export function CopyEmail({ email, className = '' }: { email: string; className?
         type="button"
         onClick={copy}
         data-cursor={copied ? 'copied' : 'copy'}
-        className={`group inline-flex items-center gap-3 rounded-full border border-line-strong px-5 py-3 font-mono text-sm transition-colors hover:border-accent hover:text-accent ${className}`}
+        className={`group inline-flex max-w-full items-center gap-3 rounded-full border border-line-strong px-5 py-3 font-mono text-sm transition-colors hover:border-accent hover:text-accent ${className}`}
       >
-        <span>{email}</span>
+        <span className="min-w-0 break-all">{email}</span>
         <span
           aria-hidden="true"
-          className={`rounded-full px-2 py-0.5 text-xs transition-colors ${
+          className={`shrink-0 rounded-full px-2 py-0.5 text-xs transition-colors ${
             copied ? 'bg-ok/15 text-ok' : 'bg-accent-soft text-accent'
           }`}
         >

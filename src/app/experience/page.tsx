@@ -5,7 +5,8 @@ import { Timeline, type TimelineEntry } from '@/components/experience/Timeline';
 
 export const metadata: Metadata = {
   title: 'Experience',
-  description: 'Work history and education of Vignesh Gopikrishnan, full stack AI engineer.',
+  description:
+    'Work history and education of Vignesh Gopikrishnan, full-stack engineer working on AI infrastructure and developer tools.',
   alternates: { canonical: '/experience' },
 };
 
@@ -19,6 +20,7 @@ const entries: TimelineEntry[] = [
     summary: e.description,
     highlights: e.highlights,
     tags: e.techStack,
+    links: e.links,
   })),
   ...education.map((e) => ({
     id: `edu-${e.id}`,

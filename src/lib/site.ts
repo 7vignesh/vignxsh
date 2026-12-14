@@ -1,13 +1,20 @@
 /** Site-wide constants used by metadata, nav and the command palette. */
 
+/**
+ * Canonical origin. NEXT_PUBLIC_SITE_URL overrides it; production builds fall back to the live
+ * domain (the apex redirects to www) so canonical, Open Graph and sitemap URLs never point at localhost.
+ */
+const PRODUCTION_URL = 'https://www.vignxsh.dev';
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NODE_ENV === 'production' ? PRODUCTION_URL : 'http://localhost:3000');
+
 export const siteConfig = {
-  /** Set NEXT_PUBLIC_SITE_URL in production so OG/canonical URLs are absolute. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+  url: siteUrl.replace(/\/$/, ''),
   name: 'Vignesh Gopikrishnan',
   shortName: 'vignesh',
-  title: 'Vignesh Gopikrishnan · Full Stack AI Engineer',
+  title: 'Vignesh Gopikrishnan | Full-Stack Engineer & AI Developer Tools',
   description:
-    'Full stack AI engineer in Bangalore building production apps, MCP tooling and agent systems with TypeScript, Node.js and React. 40+ merged open-source PRs.',
+    'Full-stack engineer based in Bangalore building AI infrastructure, developer tools and backend systems. Maintainer of Fossel and contributor to open-source engineering projects.',
 } as const;
 
 export interface SiteRoute {
