@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "7vignesh",
-  "generatedAt": "2026-12-13T23:33:09Z",
+  "generatedAt": "2026-12-22T10:09:00Z",
   "source": "GitHub GraphQL search API, public pull requests to repositories not owned by the user",
   "mergedPullRequests": [
     {
@@ -405,6 +405,14 @@
     }
   ],
   "openPullRequests": [
+    {
+      "repository": "rokartur/rscode",
+      "number": 1510,
+      "title": "fix(windows): preserve editor focus across application switches",
+      "url": "https://github.com/rokartur/rscode/pull/1510",
+      "createdAt": "2026-12-21T21:55:32Z",
+      "draft": false
+    },
     {
       "repository": "Agent-Field/agentfield",
       "number": 1281,
