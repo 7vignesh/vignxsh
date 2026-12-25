@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "username": "7vignesh",
-  "generatedAt": "2026-12-22T10:09:00Z",
+  "generatedAt": "2026-12-25T10:27:26Z",
   "source": "GitHub GraphQL search API, public pull requests to repositories not owned by the user",
   "mergedPullRequests": [
+    {
+      "repository": "dreamshiftdev/dreamshift",
+      "number": 7831,
+      "title": "Memory: manual import adopts only in a real taskdesk instance",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/7831",
+      "mergedAt": "2026-12-24T16:55:02Z"
+    },
     {
       "repository": "Agent-Field/CodeAF",
       "number": 2097,
@@ -405,6 +412,22 @@
     }
   ],
   "openPullRequests": [
+    {
+      "repository": "dreamshiftdev/dreamshift",
+      "number": 7843,
+      "title": "Memory: explicitly named notes with the same truncated prefix no longer overwrite each other",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/7843",
+      "createdAt": "2026-12-24T17:34:14Z",
+      "draft": false
+    },
+    {
+      "repository": "dreamshiftdev/dreamshift",
+      "number": 7820,
+      "title": "Runner: keep queued follow-ups when restart recovery fails",
+      "url": "https://github.com/dreamshiftdev/dreamshift/pull/7820",
+      "createdAt": "2026-12-24T15:17:13Z",
+      "draft": false
+    },
     {
       "repository": "rokartur/rscode",
       "number": 1510,
